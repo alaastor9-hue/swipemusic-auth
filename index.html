@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swipe Music: вход через Spotify</title>
+<style>body{font:16px system-ui,sans-serif;background:#1c1427;color:#f4eefb;display:grid;place-items:center;min-height:100vh;margin:0}</style>
+</head>
+<body>
+<p id="m">Возвращаем вас в Swipe Music…</p>
+<script>
+// Промежуточная страница: Spotify возвращает пользователя сюда (адрес зарегистрирован в Spotify Dashboard),
+// а мы пересылаем его на адрес комнаты, который зашит в параметре state. Код входа без code_verifier бесполезен.
+(function(){
+  var p=new URLSearchParams(location.search);
+  var origin=(p.get('state')||'').split('|')[0];
+  var ok=/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(origin)||origin==='http://127.0.0.1:8888';
+  if(ok){location.replace(origin+'/auth'+location.search)}
+  else{document.getElementById('m').textContent='Недопустимый адрес возврата.'}
+})();
+</script>
+</body>
+</html>
